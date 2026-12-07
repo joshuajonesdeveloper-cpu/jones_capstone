@@ -1,2 +1,213 @@
-/* Compatibility path; all pages share the root stylesheet. */
-@import url("../styles.css");
+/* These color variables hold the site palette in one place, so every page can reuse the same readable colors. */
+:root {
+  --ink: #20252b;
+  --muted: #515b65;
+  --brand: #a8401b;
+  --accent: #d86435;
+  --paper: #fff;
+  --soft: #f2f4f5;
+  --line: #d8dde1;
+}
+/* Border-box includes padding in an element's width, which makes narrow-screen layouts easier to size correctly. */
+* { box-sizing: border-box; }
+/* The body rule sets the default text and background, giving all five pages the same readable starting point. */
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 "Source Sans 3", Arial, sans-serif; }
+/* The heading family separates titles from body copy, while a shorter line height keeps large headings compact. */
+h1, h2, h3, .logo-text { font-family: Oswald, "Arial Narrow", Arial, sans-serif; line-height: 1.15; }
+/* The main heading grows with the viewport but has limits, so it fits a phone without becoming oversized on a monitor. */
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin: 0 0 1rem; }
+/* Section headings use a consistent size and spacing, making the page hierarchy easy to scan. */
+h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 0 0 1.2rem; }
+/* Card headings stay smaller than section headings, so the visual hierarchy matches the HTML heading levels. */
+h3 { font-size: 1.5rem; margin: 0 0 1rem; }
+/* Paragraph spacing separates ideas without adding empty markup. */
+p { margin: 0 0 1.2rem; }
+/* Links use the brand color and a lowered underline, so visitors can recognize them within body text. */
+a { color: var(--brand); text-underline-offset: .2em; }
+/* Images scale down with their container, preventing large files from pushing the page beyond a phone screen. */
+img { display: block; max-width: 100%; height: auto; }
+/* Inline SVG icons keep their intended proportions when placed beside text. */
+svg { display: inline-block; flex-shrink: 0; }
+/* The focus outline shows which interactive element a keyboard user is about to activate. */
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 5px; }
+/* The skip link normally stays above the viewport and appears on focus, giving keyboard users a shortcut to the content. */
+.skip-link { position: absolute; left: 1rem; top: -6rem; z-index: 100; background: white; padding: .8rem; }
+/* The skip link normally stays above the viewport and appears on focus, giving keyboard users a shortcut to the content. */
+.skip-link:focus { top: .5rem; }
+/* The shared header places the logo and navigation together, with a maximum width that matches the site content. */
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: 1200px; margin: auto; padding: 1rem 2rem; border-bottom: 1px solid var(--line); }
+/* The logo link keeps its icon and name aligned, so the entire brand mark is a useful route back to Home. */
+.logo { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--ink); }
+/* The logo link keeps its icon and name aligned, so the entire brand mark is a useful route back to Home. */
+.logo-text { font-size: 1.8rem; text-transform: uppercase; letter-spacing: .07em; }
+/* The navigation list removes list decoration and spaces the links, leaving a simple set of page destinations. */
+.nav-list { display: flex; flex-wrap: wrap; gap: 1.6rem; list-style: none; padding: 0; margin: 0; }
+/* The navigation list removes list decoration and spaces the links, leaving a simple set of page destinations. */
+.nav-list a { color: var(--ink); text-decoration: none; font-weight: 600; }
+/* The navigation list removes list decoration and spaces the links, leaving a simple set of page destinations. */
+.nav-list a:hover { color: var(--brand); text-decoration: underline; }
+/* The menu button is hidden on wide screens and revealed on phones, where there is less room for a full navigation row. */
+.menu-toggle { display: none; padding: .65rem; background: white; border: 1px solid var(--line); border-radius: .25rem; cursor: pointer; }
+/* These small bars draw the hamburger icon without loading another image file. */
+.menu-bar { display: block; width: 24px; height: 2px; margin: 5px 0; background: var(--ink); }
+/* Hero spacing and a quiet background distinguish the page introduction from the main sections. */
+.hero, .page-hero { padding: clamp(3rem, 7vw, 6rem) 2rem; background: var(--soft); text-align: center; border-bottom: 1px solid var(--line); }
+/* Hero spacing and a quiet background distinguish the page introduction from the main sections. */
+.hero h1, .page-hero h1 { max-width: 850px; margin-left: auto; margin-right: auto; }
+/* Hero spacing and a quiet background distinguish the page introduction from the main sections. */
+.hero p, .page-hero > p { max-width: 660px; margin-left: auto; margin-right: auto; color: var(--muted); font-size: 1.2rem; }
+/* The hero text stays within a comfortable reading width; the eyebrow adds context without another heading level. */
+.page-hero .eyebrow, .eyebrow { color: var(--brand); text-transform: uppercase; font-weight: 600; letter-spacing: .12em; font-size: .875rem; margin-bottom: .85rem; }
+/* Button-style links provide a large target and consistent appearance for the main next steps. */
+.btn { display: inline-block; padding: .85rem 1.4rem; font-weight: 600; border-radius: .2rem; text-decoration: none; }
+/* Button-style links provide a large target and consistent appearance for the main next steps. */
+.btn-primary { background: var(--brand); color: white; }
+/* Button-style links provide a large target and consistent appearance for the main next steps. */
+.btn-primary:hover { background: #853015; }
+/* Button-style links provide a large target and consistent appearance for the main next steps. */
+.btn-light { background: white; color: var(--brand); }
+/* This shared container limits reading width and gives sections consistent padding across pages. */
+.section-shell, .features, .studio { max-width: 1140px; margin: 0 auto; padding: 4.5rem 2rem; }
+/* The story grid puts copy beside an image on wide screens; the phone rule below stacks them. */
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+/* The story grid puts copy beside an image on wide screens; the phone rule below stacks them. */
+.story-image { margin: 0; }
+/* The story grid puts copy beside an image on wide screens; the phone rule below stacks them. */
+.story-image img { border-radius: .4rem; border: 1px solid var(--line); }
+/* Captions use a smaller but readable size, keeping photo context visually connected to each image. */
+figcaption { color: var(--muted); font-size: .9rem; margin-top: .65rem; }
+/* A heavier text-link weight makes an inline next step easy to spot. */
+.text-link { font-weight: 600; }
+/* The values layout uses auto-fit and a minimum card width, so cards wrap according to the available space. */
+.values-section { border-top: 1px solid var(--line); }
+/* The values layout uses auto-fit and a minimum card width, so cards wrap according to the available space. */
+.values-section > h2 { max-width: 650px; }
+/* The values layout uses auto-fit and a minimum card width, so cards wrap according to the available space. */
+.values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 2rem; }
+/* Card padding and a colored edge separate related content without relying only on color. */
+.value-card, .card { padding: 1.8rem; background: var(--soft); border-top: 3px solid var(--brand); }
+/* Card padding and a colored edge separate related content without relying only on color. */
+.value-card p, .card p { margin-bottom: 0; }
+/* The shared icon dimensions keep the values cards aligned even when their descriptions have different lengths. */
+.value-icon { width: 44px; height: 44px; color: var(--brand); margin-bottom: 1.4rem; }
+/* A left border and soft background distinguish the mission statement from ordinary paragraphs. */
+.mission { border-left: 5px solid var(--brand); background: var(--soft); padding: 2rem; max-width: 1076px; margin: 0 auto 4.5rem; }
+/* A left border and soft background distinguish the mission statement from ordinary paragraphs. */
+.mission h2 { font-size: 1.6rem; }
+/* A left border and soft background distinguish the mission statement from ordinary paragraphs. */
+.mission p { font-size: 1.2rem; max-width: 800px; margin: 0; }
+/* This contrasting band groups the closing invitation and its link, so the next step is easy to find. */
+.cta-band { text-align: center; padding: 3.5rem 2rem; color: white; background: var(--brand); }
+/* The home-page cards form a row on larger screens and stack in the phone rules below. */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+/* The home-page icons sit above their labels, making the three topics easy to scan. */
+.card-icon { display: block; font-size: 2rem; margin-bottom: 1rem; }
+/* The studio block aligns its image and description in two columns until the phone breakpoint. */
+.studio { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+/* The shared footer reverses the colors for a clear page ending; its links remain light for contrast. */
+.site-footer { padding: 3rem 2rem; text-align: center; background: var(--ink); color: white; }
+/* The shared footer reverses the colors for a clear page ending; its links remain light for contrast. */
+.site-footer a { color: white; }
+/* The footer brand repeats the site identity at the end of each page. */
+.footer-brand { font-family: Oswald, Arial, sans-serif; font-size: 1.5rem; }
+/* The social-link list wraps when needed, keeping its targets usable on smaller screens. */
+.social-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; list-style: none; padding: 0; }
+/* Secondary footer text is smaller while staying readable. */
+.copyright { font-size: .875rem; margin: 1.5rem 0 0; }
+/* This minimum height keeps short introductory sections from collapsing into the footer. */
+.compact-section { min-height: 280px; }
+/* This breakpoint switches the header and multi-column sections to phone layouts, so content fits without horizontal scrolling. */
+@media (max-width: 767px) {
+/* On phones the header becomes the positioning reference for its navigation drawer. */
+  .site-header { position: relative; padding: 1rem; }
+/* The hamburger appears at the phone breakpoint so visitors can reveal the navigation. */
+  .menu-toggle { display: block; }
+/* The mobile drawer sits below the header; its body-state selector shows it only when the menu is open. */
+  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; border-bottom: 1px solid var(--line); padding: 1.5rem; z-index: 10; }
+/* The menu-open body state reveals the navigation, matching the button's aria-expanded value. */
+  .menu-open .site-nav { display: block; }
+/* Mobile links stack vertically, which gives each destination a clear tap target. */
+  .nav-list { flex-direction: column; gap: 1rem; }
+/* Phone padding leaves enough room for content without pressing it against the screen edge. */
+  .section-shell, .features, .studio { padding: 3rem 1.25rem; }
+/* The story and studio sections stack on phones, keeping both their copy and images readable. */
+  .story, .studio { grid-template-columns: 1fr; }
+/* Home-page feature cards stack on phones instead of squeezing into narrow columns. */
+  .card-row { grid-template-columns: 1fr; }
+/* The mission block uses smaller margins and padding on phones so its text has enough room. */
+  .mission { margin: 0 1.25rem 3rem; padding: 1.5rem; }
+}
+/* This preference respects reduced motion by avoiding forced smooth movement. */
+@media (prefers-reduced-motion: reduce) {
+/* Reduced-motion visitors get immediate changes instead of animated scrolling or card movement. */
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+/* The service grid uses a 240px minimum and auto-fit, so six cards form one, two or four columns as room allows. */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 2rem; }
+/* Each card is a vertical flex column; this keeps its final link aligned even when descriptions have different lengths. */
+.service-card { display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem; background: var(--soft); border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: .35rem; box-shadow: 0 3px 12px #20252b08; transition: transform .2s ease, box-shadow .2s ease; }
+/* Hover and keyboard focus give the same small lift, so the interaction is not limited to mouse users. */
+.service-card:hover, .service-card:focus-within { transform: translateY(-2px); box-shadow: 0 10px 24px #20252b1c; }
+/* The icon shares the site accent, while its text heading supplies the actual service name. */
+.service-icon { width: 42px; height: 42px; color: var(--brand); margin-bottom: 1.4rem; }
+/* Automatic top margin moves the next-step link toward the card's bottom without a fixed card height. */
+.service-card a { margin-top: auto; padding-top: .75rem; }
+/* Introductory text has a readable maximum width instead of stretching across an entire monitor. */
+.section-intro { max-width: 720px; color: var(--muted); }
+/* This bento gallery has three columns on desktop; a featured image spans two tracks for a varied rhythm. */
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 2rem; }
+/* Figure margins are reset so the grid, rather than browser defaults, controls spacing. */
+.gallery-photo { margin: 0; min-width: 0; }
+/* The featured figure is wider than its neighbors while keeping the same image height. */
+.gallery-photo.feature { grid-column: span 2; }
+/* Fixed-ratio cropping keeps photos aligned without stretching the people or equipment in them. */
+.gallery-photo img { width: 100%; height: 250px; object-fit: cover; border-radius: .35rem; }
+/* Media has its own soft background to distinguish the players from the photo gallery. */
+.media-section { border-top: 1px solid var(--line); }
+/* Each player gets a flexible half-width column, with minmax(0,1fr) allowing it to shrink safely. */
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+/* The media figure groups a title, player and accessible text description in one readable block. */
+.media-card { margin: 0; padding: 1.5rem; background: var(--soft); min-width: 0; }
+/* Native players stay inside their container on phones; controls remain available and playback is never automatic. */
+video, audio { display: block; width: 100%; max-width: 100%; }
+/* Video keeps its own proportions rather than using the photo gallery's crop. */
+video { height: auto; background: #20252b; border-radius: .25rem; }
+/* Media descriptions and credits have breathing room, so download and transcript links do not run into the controls. */
+.media-card figcaption, .media-credit { margin-top: 1rem; }
+/* The contact form uses a modest reading width so labels remain close to their fields. */
+.contact-section { max-width: 820px; }
+/* Each field gets its own vertical space, making the visible label and corresponding input easy to pair. */
+.form-field { margin: 1.4rem 0; }
+/* Labels sit above controls, which works consistently for both short and multi-line fields. */
+.form-field label { display: block; font-weight: 600; margin-bottom: .4rem; }
+/* Required and optional notes use normal weight so the actual field name remains prominent. */
+.form-field label span { color: var(--muted); font-weight: 400; }
+/* Form controls inherit the page font and fill the available width, leaving comfortable space for typing on a phone. */
+.form-field input, .form-field textarea { display: block; width: 100%; border: 1px solid #77818a; padding: .8rem; border-radius: .25rem; font: inherit; color: var(--ink); background: white; }
+/* Vertical resizing lets visitors make a long message easier to read without breaking the page width. */
+.form-field textarea { resize: vertical; }
+/* Helpful instructions remain readable but visually secondary to the field labels. */
+.field-help { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
+/* Native buttons use the same font as links and remain recognizable as interactive controls. */
+button.btn { font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+/* Contact details are separated from the form by a border, so visitors can find the alternate contact methods quickly. */
+.contact-details { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+/* The address element retains its semantic meaning while using the same upright typography as nearby contact details. */
+.contact-details address { font-style: normal; margin-bottom: 1rem; }
+/* The class-project note explains the fictional business without overwhelming the footer links. */
+.project-note { max-width: 650px; margin: 1rem auto; color: #e1e5e9; font-size: .9rem; }
+/* Medium screens use two gallery columns, preserving the featured span while giving photos enough width. */
+@media (max-width: 900px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Narrow screens get one photo and one player per row; the featured photo returns to the normal single-column flow. */
+@media (max-width: 600px) {
+ .photo-grid, .media-grid { grid-template-columns: 1fr; }
+ .gallery-photo.feature { grid-column: auto; }
+ .gallery-photo img { height: 240px; }
+ .media-card { padding: 1.1rem; }
+}
+/* Visitors who request reduced motion receive the hover emphasis without the lift animation. */
+@media (prefers-reduced-motion: reduce) {
+ .service-card { transition: none; }
+ .service-card:hover, .service-card:focus-within { transform: none; }
+}
