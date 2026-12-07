@@ -19,13 +19,13 @@
 
   <!-- My one shared stylesheet (WHAT IT IS). All five pages link to it so they look the same
        (WHAT IT DOES). The path css/style.css means "go into the css folder and find style.css" (WHAT IT MEANS). -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Site header, the same on all 5 pages (WHAT IT IS). It holds the logo on the left and the
-       nav on the right and sticks to the top when you scroll (WHAT IT DOES). The menu button only
+       nav on the right and keeps the navigation in one familiar place (WHAT IT DOES). The menu button only
        shows under 768px, and aria-expanded tells screen readers if the menu is open or closed (WHAT IT MEANS). -->
   <header class="site-header">
     <a href="index.html" class="logo" aria-label="Ironside Training Co. home">
@@ -42,13 +42,13 @@
       <span class="logo-text">Ironside</span>
     </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
     </button>
 
-    <nav id="site-nav" class="site-nav" aria-label="Main">
+    <nav id="primary-nav" class="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -130,6 +130,7 @@
       <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
     </ul>
+    <p class="project-note">A fictional business for an ITD 210 class project. Gallery photos are representative stock images.</p>
     <p class="copyright">&copy; 2026 Ironside Training Co. &middot; Woodbridge, VA</p>
   </footer>
 

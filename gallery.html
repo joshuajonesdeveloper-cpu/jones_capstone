@@ -1,29 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic page setup (WHAT IT IS). It tells the browser the character set, makes the page
-       fit phone screens, and gives the tab a title (WHAT IT DOES). width=device-width means the
-       page uses the phone's real width instead of zooming out like a desktop site (WHAT IT MEANS). -->
+  <!-- Page metadata defines the text encoding, phone viewport and browser-tab title, so this page is readable on different devices. -->
   <meta charset="UTF-8">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Take a look inside our small training studio in Woodbridge.">
-  <title>Gallery — Ironside Training Co.</title>
-
-  <!-- Google Fonts link (WHAT IT IS). It loads Oswald for headings and Source Sans 3 for body
-       text (WHAT IT DOES). display=swap means the text shows right away in a backup font and
-       switches once the real font loads, so nothing stays blank (WHAT IT MEANS). -->
+  <meta name="description" content="Eight fitness photographs and accessible video and audio samples.">
+  <title>Gallery | Ironside Training Co.</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- These font files and the shared stylesheet keep the same typography and layout across the five pages. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-
-  <!-- My one shared stylesheet (WHAT IT IS). All five pages link to it so they look the same
-       (WHAT IT DOES). The path css/style.css means "go into the css folder and find style.css" (WHAT IT MEANS). -->
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="site-header">
+  <!-- The skip link lets keyboard users jump past repeated navigation and reach the main page content. -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- The shared header contains the accessible SVG brand mark and mobile-menu button; aria-expanded reports whether the navigation is open. -->
+  <header class="site-header">
     <a href="index.html" class="logo" aria-label="Ironside Training Co. home">
       <!-- Hand-written barbell logo shared by every page. -->
       <svg class="logo-mark" width="52" height="52" viewBox="0 0 64 64" role="img" aria-labelledby="ironside-logo-title" xmlns="http://www.w3.org/2000/svg">
@@ -38,13 +32,13 @@
       <span class="logo-text">Ironside</span>
     </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
     </button>
 
-    <nav id="site-nav" class="site-nav" aria-label="Main">
+    <nav id="primary-nav" class="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -54,10 +48,34 @@
       </ul>
     </nav>
   </header>
-<main id="main-content">
-<section class="page-hero"><h1>Gallery</h1><p>Take a look inside our small training studio in Woodbridge.</p></section><figure class="section-shell"><img src="img/studio.jpg" alt="Illustration of the Ironside studio with strength-training equipment" width="1200" height="800"><figcaption>Our training space.</figcaption></figure>
-</main>
-<footer class="site-footer">
+  <main id="main-content">
+    <!-- This hero introduces the page with its only h1; the short introduction explains what visitors will find here. -->
+    <section class="page-hero"><p class="eyebrow">Ironside Training Co.</p><h1>Gallery &amp; media</h1><p>A look at the movements, equipment, and small routines that make up a training week.</p></section>
+    <!-- The gallery uses a responsive bento grid; the first photograph spans two columns on wider screens and returns to one column on phones. -->
+    <section class="section-shell" aria-labelledby="gallery-title"><h2 id="gallery-title">Room to put the work in.</h2><p class="section-intro">These representative fitness photos show the kinds of training we talk about. They are licensed stock images, not photos of Ironside clients.</p><div class="photo-grid">        <!-- Each figure keeps a photograph, useful alternative text and a visible caption together; lazy loading saves bandwidth farther down the page. -->
+        <figure class="gallery-photo feature"><img src="img/training-1552242.jpg" alt="Two people working battle ropes on a dark gym floor." width="1000" height="667" loading="lazy"><figcaption>Conditioning, one interval at a time</figcaption></figure>
+        <!-- Each figure keeps a photograph, useful alternative text and a visible caption together; lazy loading saves bandwidth farther down the page. -->
+        <figure class="gallery-photo"><img src="img/training-1954524.jpg" alt="A person running on a treadmill beside tall gym windows." width="1000" height="667" loading="lazy"><figcaption>A steady start</figcaption></figure>
+        <!-- Each figure keeps a photograph, useful alternative text and a visible caption together; lazy loading saves bandwidth farther down the page. -->
+        <figure class="gallery-photo"><img src="img/training-841130.jpg" alt="An athlete crouching to grip a loaded barbell on rubber floor tiles." width="1000" height="667" loading="lazy"><figcaption>Set up before you lift</figcaption></figure>
+        <!-- Each figure keeps a photograph, useful alternative text and a visible caption together; lazy loading saves bandwidth farther down the page. -->
+        <figure class="gallery-photo"><img src="img/training-2261477.jpg" alt="A lifter leaning over a barbell with both hands around the bar." width="1000" height="667" loading="lazy"><figcaption>Practice the basics</figcaption></figure>
+        <!-- Each figure keeps a photograph, useful alternative text and a visible caption together; lazy loading saves bandwidth farther down the page. -->
+        <figure class="gallery-photo"><img src="img/training-416778.jpg" alt="A woman on a blue mat bringing one elbow toward the opposite knee." width="1000" height="667" loading="lazy"><figcaption>Make room for floor work</figcaption></figure>
+        <!-- Each figure keeps a photograph, useful alternative text and a visible caption together; lazy loading saves bandwidth farther down the page. -->
+        <figure class="gallery-photo"><img src="img/training-949126.jpg" alt="A lifter in dark shorts preparing a barbell close to their shins." width="1000" height="667" loading="lazy"><figcaption>Small details matter</figcaption></figure>
+        <!-- Each figure keeps a photograph, useful alternative text and a visible caption together; lazy loading saves bandwidth farther down the page. -->
+        <figure class="gallery-photo"><img src="img/training-416809.jpg" alt="A woman holding a dumbbell with both arms extended in front of her." width="1000" height="667" loading="lazy"><figcaption>Build a routine you can repeat</figcaption></figure>
+        <!-- Each figure keeps a photograph, useful alternative text and a visible caption together; lazy loading saves bandwidth farther down the page. -->
+        <figure class="gallery-photo"><img src="img/training-3836861.jpg" alt="A man pedaling an exercise bike beside the gym windows." width="1000" height="667" loading="lazy"><figcaption>Find your own pace</figcaption></figure></div></section>
+    <!-- These local media files have native playback controls and never autoplay; nearby descriptions give the same context without sound or motion. -->
+    <section class="section-shell media-section" aria-labelledby="media-title"><h2 id="media-title">Take a moment between sets.</h2><div class="media-grid">
+      <figure class="media-card"><h3>A quiet reset</h3><video controls preload="metadata" width="640" height="360" poster="img/breathing-poster.svg"><source src="media/quiet-reset.webm" type="video/webm">Your browser does not support embedded video. <a href="media/quiet-reset.webm">Download the quiet-reset animation</a> instead.</video><figcaption>An original eight-second animation: a circle grows during “Breathe in” and shrinks during “Breathe out.” There is no speech or soundtrack. <a href="media/quiet-reset-description.txt">Read the video description</a>.</figcaption></figure>
+      <figure class="media-card"><h3>A simple interval cue</h3><audio controls preload="metadata"><source src="media/interval-cue.wav" type="audio/wav">Your browser does not support embedded audio. <a href="media/interval-cue.wav">Download the interval sound sample</a> instead.</audio><figcaption>An original six-second timer sample with three soft chimes, spaced two seconds apart. There is no speech. <a href="media/interval-cue-description.txt">Read the audio description</a>.</figcaption><p>Play it when you are ready, and use the player controls to adjust the volume.</p></figure>
+    </div><p class="media-credit">Photo sources: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>, used under the <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels license</a>. Video animation and audio chimes were created for this project; individual photo links are included in <a href="media/credits.txt">the media credits</a>.</p></section>
+  </main>
+  <!-- The shared footer gives visitors the same contact links and class-project context on every page. -->
+  <footer class="site-footer">
     <p class="footer-brand">Ironside Training Co.</p>
     <p>Email: <a href="mailto:hello@ironsidetraining.com">hello@ironsidetraining.com</a></p>
     <ul class="social-list">
@@ -65,8 +83,10 @@
       <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
     </ul>
+    <p class="project-note">A fictional business for an ITD 210 class project. Gallery photos are representative stock images.</p>
     <p class="copyright">&copy; 2026 Ironside Training Co. &middot; Woodbridge, VA</p>
   </footer>
-<script src="js/script.js"></script>
+  <!-- One script controls the menu everywhere; the contact form uses a normal HTML POST instead of JavaScript. -->
+  <script src="js/script.js"></script>
 </body>
 </html>

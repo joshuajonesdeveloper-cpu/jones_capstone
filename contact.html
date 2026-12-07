@@ -1,29 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic page setup (WHAT IT IS). It tells the browser the character set, makes the page
-       fit phone screens, and gives the tab a title (WHAT IT DOES). width=device-width means the
-       page uses the phone's real width instead of zooming out like a desktop site (WHAT IT MEANS). -->
+  <!-- Page metadata defines the text encoding, phone viewport and browser-tab title, so this page is readable on different devices. -->
   <meta charset="UTF-8">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Start a conversation about your goals and a training routine that fits your life.">
-  <title>Contact — Ironside Training Co.</title>
-
-  <!-- Google Fonts link (WHAT IT IS). It loads Oswald for headings and Source Sans 3 for body
-       text (WHAT IT DOES). display=swap means the text shows right away in a backup font and
-       switches once the real font loads, so nothing stays blank (WHAT IT MEANS). -->
+  <meta name="description" content="Contact Ironside Training Co. and ask about your next training session.">
+  <title>Contact | Ironside Training Co.</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- These font files and the shared stylesheet keep the same typography and layout across the five pages. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-
-  <!-- My one shared stylesheet (WHAT IT IS). All five pages link to it so they look the same
-       (WHAT IT DOES). The path css/style.css means "go into the css folder and find style.css" (WHAT IT MEANS). -->
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="site-header">
+  <!-- The skip link lets keyboard users jump past repeated navigation and reach the main page content. -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- The shared header contains the accessible SVG brand mark and mobile-menu button; aria-expanded reports whether the navigation is open. -->
+  <header class="site-header">
     <a href="index.html" class="logo" aria-label="Ironside Training Co. home">
       <!-- Hand-written barbell logo shared by every page. -->
       <svg class="logo-mark" width="52" height="52" viewBox="0 0 64 64" role="img" aria-labelledby="ironside-logo-title" xmlns="http://www.w3.org/2000/svg">
@@ -38,13 +32,13 @@
       <span class="logo-text">Ironside</span>
     </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
     </button>
 
-    <nav id="site-nav" class="site-nav" aria-label="Main">
+    <nav id="primary-nav" class="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -54,10 +48,26 @@
       </ul>
     </nav>
   </header>
-<main id="main-content">
-<section class="page-hero"><h1>Contact</h1><p>Start a conversation about your goals and a training routine that fits your life.</p></section><section class="section-shell compact-section"><h2>Get in touch</h2><p>Email <a href="mailto:hello@ironsidetraining.com">hello@ironsidetraining.com</a> to ask about a free consultation.</p></section>
-</main>
-<footer class="site-footer">
+  <main id="main-content">
+    <!-- This hero introduces the page with its only h1; the short introduction explains what visitors will find here. -->
+    <section class="page-hero"><p class="eyebrow">Ironside Training Co.</p><h1>Contact</h1><p>Tell us what you want to work on, ask a question, or find a time to talk.</p></section>
+    <!-- The contact form posts directly to Formspree. Required, email and minlength attributes let the browser check the entries without form JavaScript. -->
+    <section class="section-shell contact-section" aria-labelledby="contact-title"><h2 id="contact-title">Start with a conversation.</h2><p class="section-intro">You do not need to know exactly what kind of training you want. A little about your goals and schedule is enough to get started.</p>
+      <form id="contact-form" method="POST" action="https://formspree.io/f/maejnojz">
+        <!-- Explicit labels connect the visible field names to their inputs, which helps keyboard and screen-reader users identify each control. -->
+        <div class="form-field"><label for="name">Your name <span>(required)</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
+        <div class="form-field"><label for="email">Your email <span>(required)</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
+        <div class="form-field"><label for="subject">Subject <span>(optional)</span></label><input type="text" id="subject" name="subject"></div>
+        <div class="form-field"><label for="message">Message <span>(required)</span></label><textarea id="message" name="message" rows="6" minlength="10" aria-describedby="message-help" required></textarea><p id="message-help" class="field-help">Please use at least 10 characters so we have a little context.</p></div>
+        <!-- A normal submit button sends the form only after browser validation passes; Formspree supplies the confirmation page. -->
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+      <!-- Contact details sit below the form as a second way to reach the fictional business; mailto and tel open the visitor's email or phone app. -->
+      <aside class="contact-details" aria-labelledby="details-title"><h3 id="details-title">Other ways to reach us</h3><p><a href="mailto:hello@ironsidetraining.com">Email hello@ironsidetraining.com</a><br><a href="tel:+17035550148">Call (703) 555-0148</a></p><address>Ironside Training Co.<br>Woodbridge, VA 22191<br>Consultations by appointment</address><p class="field-help">Ironside is a class-project business; the business email and phone number are demonstration contact details.</p></aside>
+    </section>
+  </main>
+  <!-- The shared footer gives visitors the same contact links and class-project context on every page. -->
+  <footer class="site-footer">
     <p class="footer-brand">Ironside Training Co.</p>
     <p>Email: <a href="mailto:hello@ironsidetraining.com">hello@ironsidetraining.com</a></p>
     <ul class="social-list">
@@ -65,8 +75,10 @@
       <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
     </ul>
+    <p class="project-note">A fictional business for an ITD 210 class project. Gallery photos are representative stock images.</p>
     <p class="copyright">&copy; 2026 Ironside Training Co. &middot; Woodbridge, VA</p>
   </footer>
-<script src="js/script.js"></script>
+  <!-- One script controls the menu everywhere; the contact form uses a normal HTML POST instead of JavaScript. -->
+  <script src="js/script.js"></script>
 </body>
 </html>

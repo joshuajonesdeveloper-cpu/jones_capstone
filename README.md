@@ -1,9 +1,29 @@
-# Ironside Training Co
+# Ironside Training Co. — Joshua Jones
 
-Joshua Jones — ITD 210 capstone project.
+Five-page ITD 210 capstone class project. This is a fictional training business, and the fitness photos are representative licensed stock images.
 
-This site introduces a personal training studio in Woodbridge, Virginia. The Home and About pages share the same header, footer, SVG logo, and stylesheet. The About page uses a two-column story layout, a responsive values grid, and an accessible hand-written barbell logo.
+## Project structure
 
-Open `index.html` to view the site. The layout adapts to phones and desktops, and the mobile navigation opens with the menu button. Services, Gallery, and Contact currently provide basic navigation pages for later capstone work.
+- `index.html`, `about.html`, `services.html`, `gallery.html`, `contact.html`
+- `css/style.css`: shared, commented styles
+- `js/script.js`: shared mobile navigation with link and Escape close
+- `img/`: logo, studio illustration, eight licensed fitness photos and video poster
+- `media/`: original video, original audio and text descriptions/credits
 
-Development security checks are configured with ESLint and its security plugin. Dependabot configuration covers npm packages and GitHub Actions. The Gitleaks workflow scans pushes and pull requests for secrets. Repository security settings and deployment scan results must be verified on GitHub and the deployed site; the presence of these configuration files alone does not prove those checks have run.
+Open the pages through a local static server or the GitHub Pages site. Services uses the required Tailwind Play CDN and therefore needs an internet connection for its utility-styled FAQ. The rest of the site uses the shared stylesheet.
+
+## Source credits
+
+The gallery photographs come from Pexels under its free-use license. Individual photo links and the license URL are in `media/credits.txt`. The video is an original canvas animation, and the audio is an original synthesized chime sample. Neither contains third-party recordings or music.
+
+## Checks completed
+
+All five pages passed layout checks at 360px and 1200px. The mobile menu opened, closed with Escape, and closed after choosing a link on every page. All local links/assets resolved. Video and audio metadata and playback were tested. The contact form blocked empty fields, an invalid email and a short message, and accepted a valid set of fields without sending it.
+
+## Contact form
+
+The form posts to the project's Formspree endpoint. A live message delivery check is required after publication.
+
+## Prior feedback
+
+The About assignment was graded 100/100. The instructor praised the grid layouts, SVG logo, accessible image text and consistent branding, and requested no corrections. Those approved elements were retained.
