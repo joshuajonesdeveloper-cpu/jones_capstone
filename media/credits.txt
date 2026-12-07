@@ -1,0 +1,14 @@
+MEDIA SOURCES
+
+Photos: Pexels, used under https://www.pexels.com/license/
+img/training-1552242.jpg: https://www.pexels.com/photo/1552242/
+img/training-1954524.jpg: https://www.pexels.com/photo/1954524/
+img/training-841130.jpg: https://www.pexels.com/photo/841130/
+img/training-2261477.jpg: https://www.pexels.com/photo/2261477/
+img/training-416778.jpg: https://www.pexels.com/photo/416778/
+img/training-949126.jpg: https://www.pexels.com/photo/949126/
+img/training-416809.jpg: https://www.pexels.com/photo/416809/
+img/training-3836861.jpg: https://www.pexels.com/photo/3836861/
+
+quiet-reset.webm: original canvas animation created for the Ironside class project, with no external video, music or speech.
+interval-cue.wav: original synthesized timer tones created for this project, with no external recording or music.
