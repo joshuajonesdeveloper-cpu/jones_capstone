@@ -211,3 +211,26 @@ button.btn { font: inherit; font-weight: 600; border: 0; cursor: pointer; }
  .service-card { transition: none; }
  .service-card:hover, .service-card:focus-within { transform: none; }
 }
+
+/* These fixed reading controls are shared by all five pages and stay clear of
+   the main layout. Their labels and pressed state are supplied by the script. */
+.page-tools { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; display: flex; gap: .5rem; }
+.page-tool { min-width: 3rem; min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--ink); border-radius: .4rem; background: var(--paper); color: var(--ink); box-shadow: 0 4px 18px #20252b33; font: 600 1rem/1.2 "Source Sans 3", Arial, sans-serif; cursor: pointer; }
+.page-tool:hover, .page-tool[aria-pressed="true"] { background: var(--ink); color: white; }
+.back-to-top[hidden] { display: none; }
+/* Increasing the root font scales rem-based text and spacing together instead
+   of enlarging text while leaving fixed-width containers behind. */
+html.large-text { font-size: 112.5%; }
+/* A small progress line shows position without taking focus from the page. */
+.scroll-progress { position: fixed; top: 0; left: 0; z-index: 40; width: 0; height: 4px; background: var(--brand); pointer-events: none; }
+/* The entrance starts almost visible, so the content never depends on animation
+   or JavaScript to be readable. It runs once when the section is reached. */
+@keyframes settle-in { from { opacity: .82; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.in-view { animation: settle-in .55s ease-out both; }
+/* Footer padding leaves room for the fixed reading controls on short screens. */
+.site-footer { padding-bottom: 5rem; }
+/* Reduced-motion visitors see the section immediately and receive instant
+   back-to-top movement through the matching script preference. */
+@media (prefers-reduced-motion: reduce) {
+ .in-view { animation: none; }
+}
